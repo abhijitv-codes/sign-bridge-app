@@ -1,0 +1,12 @@
+ASL photo reference images in this folder
+
+Source: ASL-HG: American Sign Language Hand Gesture Image Dataset, Table 1 sample images.
+Authors: Md. Famidul Islam Pranto et al.
+Mendeley Data DOI: 10.17632/j4y5w2c8w9.1
+Dataset license: Creative Commons Attribution 4.0 International (CC BY 4.0)
+Dataset page: https://data.mendeley.com/datasets/j4y5w2c8w9/1
+License text: https://creativecommons.org/licenses/by/4.0/
+
+The 0.gif source example uses a two-handed zero handshape. This app's current
+single-hand classifier uses the one-handed O handshape for its 0 class, so the
+reference page displays O.gif for that class instead.

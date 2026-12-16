@@ -1,0 +1,356 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Header -->
+    <div class="text-center max-w-800 mx-auto mb-5">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-1 rounded-pill fs-xs text-uppercase fw-semibold mb-2">
+            Application Documentation
+        </span>
+        <h1 class="display-5 fw-extrabold text-navy">Project Architecture & Methodology</h1>
+        <p class="lead text-secondary">
+            Comprehensive technical overview of the "Hand Gesture and Sign Language to Speech Translator" project.
+        </p>
+    </div>
+
+    <!-- Section A: Project Abstract & Problem Statement -->
+    <div class="row g-4 mb-5">
+        <div class="col-lg-6">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-4">
+                <div class="card-icon-box text-primary mb-3">
+                    <i class="bi bi-file-earmark-text fs-2"></i>
+                </div>
+                <h4 class="fw-bold text-navy mb-3">1. Project Abstract</h4>
+                <p class="text-secondary fs-sm leading-relaxed mb-0">
+                    Communication is a fundamental human right, yet millions of individuals with speech and hearing impairments experience severe communication barriers in daily public interactions, education, healthcare, and professional spaces. While sign language is an expressive visual-spatial language, the general public lacks sign literacy.
+                    <br><br>
+                    This project delivers an end-to-end vision-based web platform that captures live webcam video, performs real-time 3D hand landmark estimation (21 joints per hand) using Google MediaPipe, normalizes spatial coordinates for scale and translation invariance, classifies gestures via a 1D Convolutional Neural Network (CNN) implemented in TensorFlow/Keras, and generates fluid speech output using browser-native Web Speech APIs.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-4">
+                <div class="card-icon-box text-danger mb-3">
+                    <i class="bi bi-exclamation-triangle fs-2"></i>
+                </div>
+                <h4 class="fw-bold text-navy mb-3">2. Problem Statement</h4>
+                <p class="text-secondary fs-sm leading-relaxed mb-0">
+                    Traditional assistive sign language devices rely predominantly on smart sensor gloves equipped with flex sensors, inertial measurement units (IMUs), Arduino/Raspberry Pi microcontrollers, and wiring harnesses. These hardware-centric systems suffer from major limitations:
+                </p>
+                <ul class="text-secondary fs-sm mt-2 mb-0 ps-3">
+                    <li class="mb-2"><strong>High Manufacturing Cost:</strong> Custom sensor gloves often cost hundreds of dollars, making them inaccessible.</li>
+                    <li class="mb-2"><strong>Ergonomic Fatigue & Fragility:</strong> Cumbersome wiring and mechanical flex fatigue break down quickly.</li>
+                    <li class="mb-2"><strong>Platform Incompatibility:</strong> Proprietary firmware hinders universal desktop, web, or mobile deployment.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section B: Objectives -->
+    <div class="card border-0 shadow-sm rounded-4 p-4 mb-5 bg-white">
+        <h4 class="fw-bold text-navy mb-4 d-flex align-items-center gap-2">
+            <i class="bi bi-bullseye text-primary"></i> 3. Project Objectives
+        </h4>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="p-3 bg-light rounded-3 h-100 border">
+                    <h6 class="fw-bold text-navy mb-1"><i class="bi bi-check-circle-fill text-success me-2"></i>Hardware-Free Accessibility</h6>
+                    <p class="text-secondary fs-xs mb-0">Zero wearable sensors or microcontrollers. Operates entirely using commercial laptop or smartphone webcams.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-3 bg-light rounded-3 h-100 border">
+                    <h6 class="fw-bold text-navy mb-1"><i class="bi bi-check-circle-fill text-success me-2"></i>Real-Time Deep Learning</h6>
+                    <p class="text-secondary fs-xs mb-0">Extract 21 3D joint coordinates via MediaPipe and classify gestures in < 40 ms latency via a 1D-CNN.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-3 bg-light rounded-3 h-100 border">
+                    <h6 class="fw-bold text-navy mb-1"><i class="bi bi-check-circle-fill text-success me-2"></i>Seamless Speech Synthesis</h6>
+                    <p class="text-secondary fs-xs mb-0">Assemble recognized gestures into fluent sentences and synthesize audio with speed and pitch customization.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section C: Existing System vs. Proposed System -->
+    <div class="card border-0 shadow-sm rounded-4 p-4 mb-5">
+        <h4 class="fw-bold text-navy mb-3 d-flex align-items-center gap-2">
+            <i class="bi bi-arrow-left-right text-primary"></i> 4. Comparative Analysis: Existing vs. Proposed System
+        </h4>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-navy text-white">
+                    <tr>
+                        <th style="width: 25%;">Evaluation Metric</th>
+                        <th style="width: 37%;">Existing Systems (Sensor Gloves / Hardware)</th>
+                        <th style="width: 38%;" class="bg-primary text-white">Proposed Vision-Based System</th>
+                    </tr>
+                </thead>
+                <tbody class="fs-sm">
+                    <tr>
+                        <td class="fw-bold text-navy">Input Devices</td>
+                        <td class="text-secondary">Flex sensors, IMUs, Arduino, wiring, battery packs</td>
+                        <td class="fw-semibold text-primary">Standard laptop or mobile camera (No external hardware)</td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold text-navy">Cost & Portability</td>
+                        <td class="text-secondary">Expensive ($200 - $600), bulky, and delicate</td>
+                        <td class="fw-semibold text-primary">Free & 100% portable on any modern web browser</td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold text-navy">User Comfort</td>
+                        <td class="text-secondary">Uncomfortable skin contact, sweaty gloves, tethered wires</td>
+                        <td class="fw-semibold text-primary">Natural contactless hand movements in free space</td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold text-navy">Recognition Mechanism</td>
+                        <td class="text-secondary">Raw analog voltage thresholds from bending strips</td>
+                        <td class="fw-semibold text-primary">MediaPipe 3D joint geometry + 1D Convolutional Neural Network</td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold text-navy">Jitter & False Triggers</td>
+                        <td class="text-secondary">Frequent analog noise spikes</td>
+                        <td class="fw-semibold text-primary">Temporal rolling majority voting buffer (No flicker)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Section D: System Architecture Diagram -->
+    <div class="card border-0 shadow-sm rounded-4 p-4 mb-5">
+        <h4 class="fw-bold text-navy mb-3 d-flex align-items-center gap-2">
+            <i class="bi bi-diagram-3-fill text-primary"></i> 5. System Architecture & Flowchart
+        </h4>
+        
+        <div class="architecture-flow p-4 bg-slate-900 rounded-3 text-white text-center mb-3">
+            <div class="row g-3 align-items-center justify-content-center">
+                <div class="col-md-2">
+                    <div class="arch-node p-3 rounded-3 bg-slate-800 border border-primary">
+                        <i class="bi bi-camera-video fs-2 text-cyan"></i>
+                        <h6 class="fs-xs fw-bold mt-2 mb-0">1. Video Input</h6>
+                        <span class="fs-xxs text-secondary">Webcam stream</span>
+                    </div>
+                </div>
+                <div class="col-md-1 d-none d-md-block text-secondary fs-4">➔</div>
+                <div class="col-md-2">
+                    <div class="arch-node p-3 rounded-3 bg-slate-800 border border-primary">
+                        <i class="bi bi-bounding-box-circles fs-2 text-cyan"></i>
+                        <h6 class="fs-xs fw-bold mt-2 mb-0">2. MediaPipe</h6>
+                        <span class="fs-xxs text-secondary">21 3D Landmarks</span>
+                    </div>
+                </div>
+                <div class="col-md-1 d-none d-md-block text-secondary fs-4">➔</div>
+                <div class="col-md-2">
+                    <div class="arch-node p-3 rounded-3 bg-slate-800 border border-warning">
+                        <i class="bi bi-calculator fs-2 text-warning"></i>
+                        <h6 class="fs-xs fw-bold mt-2 mb-0">3. Normalization</h6>
+                        <span class="fs-xxs text-secondary">Translation & Scale</span>
+                    </div>
+                </div>
+                <div class="col-md-1 d-none d-md-block text-secondary fs-4">➔</div>
+                <div class="col-md-2">
+                    <div class="arch-node p-3 rounded-3 bg-slate-800 border border-success">
+                        <i class="bi bi-cpu fs-2 text-success"></i>
+                        <h6 class="fs-xs fw-bold mt-2 mb-0">4. 1D-CNN Model</h6>
+                        <span class="fs-xxs text-secondary">TensorFlow / Keras</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-3 align-items-center justify-content-center mt-3">
+                <div class="col-md-3">
+                    <div class="arch-node p-3 rounded-3 bg-slate-800 border border-info">
+                        <i class="bi bi-filter-square fs-2 text-info"></i>
+                        <h6 class="fs-xs fw-bold mt-2 mb-0">5. Smoothing & Voting</h6>
+                        <span class="fs-xxs text-secondary">Confidence & Buffer</span>
+                    </div>
+                </div>
+                <div class="col-md-1 d-none d-md-block text-secondary fs-4">➔</div>
+                <div class="col-md-3">
+                    <div class="arch-node p-3 rounded-3 bg-slate-800 border border-primary">
+                        <i class="bi bi-chat-text fs-2 text-primary"></i>
+                        <h6 class="fs-xs fw-bold mt-2 mb-0">6. Sentence Builder</h6>
+                        <span class="fs-xxs text-secondary">Word concatenation</span>
+                    </div>
+                </div>
+                <div class="col-md-1 d-none d-md-block text-secondary fs-4">➔</div>
+                <div class="col-md-3">
+                    <div class="arch-node p-3 rounded-3 bg-slate-800 border border-success">
+                        <i class="bi bi-soundwave fs-2 text-success"></i>
+                        <h6 class="fs-xs fw-bold mt-2 mb-0">7. Audio Output</h6>
+                        <span class="fs-xxs text-secondary">Web Speech Synthesis</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section E: Mathematical Model & Normalization -->
+    <div class="card border-0 shadow-sm rounded-4 p-4 mb-5">
+        <h4 class="fw-bold text-navy mb-3 d-flex align-items-center gap-2">
+            <i class="bi bi-calculator text-primary"></i> 6. Mathematical Methodology & Landmark Normalization
+        </h4>
+        <p class="text-secondary fs-sm mb-3">
+            Raw landmark coordinates returned by MediaPipe vary substantially based on user distance from the webcam and horizontal/vertical hand location on screen. To achieve complete translation and scale invariance, each frame undergoes mathematical normalization:
+        </p>
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <div class="p-3 bg-light rounded-3 border">
+                    <h6 class="fw-bold text-navy mb-2">Step 1: Translation Invariance (Wrist Centering)</h6>
+                    <p class="text-secondary fs-xs mb-2">
+                        Landmark 0 (the wrist joint) is established as origin (0, 0, 0). All remaining 20 landmarks are translated relative to the wrist:
+                    </p>
+                    <div class="bg-white p-2 rounded border font-monospace fs-sm text-center text-primary">
+                        P_rel(i) = P(i) - P(wrist) &nbsp;&nbsp; for i in [0..20]
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="p-3 bg-light rounded-3 border">
+                    <h6 class="fw-bold text-navy mb-2">Step 2: Scale Invariance (Euclidean Norm)</h6>
+                    <p class="text-secondary fs-xs mb-2">
+                        The maximum euclidean distance from the wrist to any fingertip is computed, scaling coordinates into a normalized unit sphere:
+                    </p>
+                    <div class="bg-white p-2 rounded border font-monospace fs-sm text-center text-primary">
+                        P_norm(i) = P_rel(i) / max(||P_rel(j)||_2)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section F: Deep Learning CNN Model Architecture -->
+    <div class="card border-0 shadow-sm rounded-4 p-4 mb-5">
+        <h4 class="fw-bold text-navy mb-3 d-flex align-items-center gap-2">
+            <i class="bi bi-cpu text-primary"></i> 7. 1D Convolutional Neural Network Architecture
+        </h4>
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle mb-0 fs-sm">
+                <thead class="table-light">
+                    <tr>
+                        <th>Layer (Type)</th>
+                        <th>Output Shape</th>
+                        <th>Filter / Kernel / Units</th>
+                        <th>Activation</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="font-monospace">InputLayer</td>
+                        <td>(None, 21, 3)</td>
+                        <td>21 joints, (x, y, z)</td>
+                        <td>-</td>
+                        <td>Receives normalized 3D landmark tensor</td>
+                    </tr>
+                    <tr>
+                        <td class="font-monospace">Conv1D_1</td>
+                        <td>(None, 21, 64)</td>
+                        <td>64 filters, Kernel size 3</td>
+                        <td>ReLU</td>
+                        <td>Extracts local joint spatial correlation</td>
+                    </tr>
+                    <tr>
+                        <td class="font-monospace">Dropout_1</td>
+                        <td>(None, 21, 64)</td>
+                        <td>Rate: 0.20</td>
+                        <td>-</td>
+                        <td>Prevents early co-adaptation</td>
+                    </tr>
+                    <tr>
+                        <td class="font-monospace">Conv1D_2</td>
+                        <td>(None, 21, 128)</td>
+                        <td>128 filters, Kernel size 3</td>
+                        <td>ReLU</td>
+                        <td>Extracts multi-finger relational patterns</td>
+                    </tr>
+                    <tr>
+                        <td class="font-monospace">MaxPooling1D</td>
+                        <td>(None, 10, 128)</td>
+                        <td>Pool size 2</td>
+                        <td>-</td>
+                        <td>Spatial dimension reduction</td>
+                    </tr>
+                    <tr>
+                        <td class="font-monospace">Conv1D_3</td>
+                        <td>(None, 10, 128)</td>
+                        <td>128 filters, Kernel size 3</td>
+                        <td>ReLU</td>
+                        <td>High-level feature abstraction</td>
+                    </tr>
+                    <tr>
+                        <td class="font-monospace">Flatten</td>
+                        <td>(None, 1280)</td>
+                        <td>1280 features</td>
+                        <td>-</td>
+                        <td>Flattens feature map to 1D vector</td>
+                    </tr>
+                    <tr>
+                        <td class="font-monospace">Dense_1</td>
+                        <td>(None, 128)</td>
+                        <td>128 hidden neurons</td>
+                        <td>ReLU</td>
+                        <td>Non-linear feature synthesis</td>
+                    </tr>
+                    <tr>
+                        <td class="font-monospace">Dropout_2</td>
+                        <td>(None, 128)</td>
+                        <td>Rate: 0.30</td>
+                        <td>-</td>
+                        <td>Regularization</td>
+                    </tr>
+                    <tr>
+                        <td class="font-monospace fw-bold text-primary">Dense_Output</td>
+                        <td>(None, 10)</td>
+                        <td>10 gesture classes</td>
+                        <td>Softmax</td>
+                        <td>Multi-class probability distribution</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Section G: Technologies Used -->
+    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+        <h4 class="fw-bold text-navy mb-4 d-flex align-items-center gap-2">
+            <i class="bi bi-stack text-primary"></i> 8. Technology Stack Breakdown
+        </h4>
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="p-3 bg-light rounded-3 h-100 border text-center">
+                    <i class="bi bi-filetype-py fs-1 text-primary mb-2"></i>
+                    <h6 class="fw-bold text-navy mb-1">Python & Flask</h6>
+                    <p class="text-secondary fs-xs mb-0">RESTful backend handling real-time prediction requests and model lifecycle.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-3 bg-light rounded-3 h-100 border text-center">
+                    <i class="bi bi-eye fs-1 text-cyan-dark mb-2"></i>
+                    <h6 class="fw-bold text-navy mb-1">OpenCV & MediaPipe</h6>
+                    <p class="text-secondary fs-xs mb-0">Frame manipulation and state-of-the-art 3D hand skeleton detection.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-3 bg-light rounded-3 h-100 border text-center">
+                    <i class="bi bi-cpu fs-1 text-warning mb-2"></i>
+                    <h6 class="fw-bold text-navy mb-1">TensorFlow / Keras</h6>
+                    <p class="text-secondary fs-xs mb-0">Deep Learning framework hosting the 1D-CNN classification model.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-3 bg-light rounded-3 h-100 border text-center">
+                    <i class="bi bi-window fs-1 text-success mb-2"></i>
+                    <h6 class="fw-bold text-navy mb-1">HTML5 & Web Speech</h6>
+                    <p class="text-secondary fs-xs mb-0">Responsive UI, WebRTC camera access, and browser text-to-speech audio.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

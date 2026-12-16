@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="text-center max-w-700 mx-auto mb-4">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-1 rounded-pill fs-xs text-uppercase fw-semibold mb-2">
+            Complete ASL Reference Guide
+        </span>
+        <h1 class="display-5 fw-extrabold text-navy">American Sign Language Dictionary</h1>
+        <p class="lead text-secondary">
+            Reference for <strong>{{ categories.alphabets|length + categories.numbers|length + categories.phrases|length }} supported classes</strong>.
+        </p>
+        <p class="small text-secondary mb-0">
+            Human photo examples for A–Z and 1–9 come from the
+            <a href="https://data.mendeley.com/datasets/j4y5w2c8w9/1" target="_blank" rel="noopener">ASL-HG dataset</a>
+            (CC BY 4.0). The 0 card uses the O photo to match this app's one-handed model. Phrase cards use text guidance because the dataset covers letters and numbers. J and Z require movement; the live model evaluates one frame at a time.
+        </p>
+    </div>
+
+    <!-- Search & Category Filter Bar -->
+    <div class="card border-0 shadow-sm rounded-4 p-3 mb-4 bg-white">
+        <div class="row g-3 align-items-center">
+            <div class="col-md-5">
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-end-0 text-secondary"><i class="bi bi-search"></i></span>
+                    <input type="text" id="gesture-search-input" class="form-control border-start-0" placeholder="Search letter, number, or sign...">
+                </div>
+            </div>
+            <div class="col-md-7 text-md-end">
+                <div class="btn-group" role="group">
+                    <button type="button" class="btn btn-outline-primary active tab-filter-btn" data-filter="all">All ({{ categories.alphabets|length + categories.numbers|length + categories.phrases|length }})</button>
+                    <button type="button" class="btn btn-outline-primary tab-filter-btn" data-filter="Alphabet">Alphabets ({{ categories.alphabets|length }})</button>
+                    <button type="button" class="btn btn-outline-primary tab-filter-btn" data-filter="Number">Numbers ({{ categories.numbers|length }})</button>
+                    {% if categories.phrases %}
+                    <button type="button" class="btn btn-outline-primary tab-filter-btn" data-filter="Phrase">Phrases & Signs ({{ categories.phrases|length }})</button>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gesture Cards Grid -->
+    <div class="row g-4" id="gesture-cards-grid">
+        {% for g in gestures %}
+        <div class="col-sm-6 col-lg-4 gesture-item" data-name="{{ g.name|lower }}" data-category="{{ g.category }}">
+            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden gesture-catalog-card">
+                <div class="card-header bg-slate-900 text-white p-3 d-flex justify-content-between align-items-center">
+                    <span class="badge {% if g.category == 'Alphabet' %}bg-primary{% elif g.category == 'Number' %}bg-info text-dark{% else %}bg-success{% endif %} px-3 py-1 rounded-pill fs-xs fw-semibold">
+                        {{ g.category }}
+                    </span>
+                    <span class="fs-xxs text-secondary font-monospace">{% if g.reference_image %}Photo example{% else %}Text guide{% endif %}</span>
+                </div>
+                
+                <!-- Gesture Visual Header -->
+                <div class="gesture-illustration-box bg-slate-800 text-center p-3 d-flex align-items-center justify-content-center" style="min-height: 230px;">
+                    {% if g.reference_image %}
+                    <img src="{{ url_for('static', filename=g.reference_image) }}"
+                         alt="Human photo example of ASL {{ g.category|lower }} {{ g.name }}"
+                         loading="lazy"
+                         style="max-width: 100%; max-height: 210px; object-fit: contain; border-radius: 12px; background: #fff;">
+                    {% else %}
+                    <div class="gesture-badge-circle mx-auto d-flex align-items-center justify-content-center text-white fw-extrabold shadow"
+                         style="width: 80px; height: 80px; border-radius: 50%; font-size: 2.2rem; background: linear-gradient(135deg, #1e40af, #0284c7);">
+                        {{ g.name }}
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <h4 class="fw-bold text-navy mb-0">{{ g.name }}</h4>
+                        <span class="badge bg-light text-secondary border fs-xxs">ASL Standard</span>
+                    </div>
+                    <p class="text-muted fs-xs mb-3">{{ g.description }}</p>
+
+                    {% if g.requires_motion %}
+                    <div class="alert alert-warning py-2 px-3 fs-xs">
+                        This letter is signed with movement. The photo is a pose reference; one-frame prediction cannot recognize the full trace.
+                    </div>
+                    {% endif %}
+
+                    <h6 class="fs-xs fw-bold text-uppercase text-secondary mb-1">
+                        <i class="bi bi-hand-index me-1 text-primary"></i> Hand Shape:
+                    </h6>
+                    <p class="fs-sm text-secondary mb-3">{{ g.hand_position }}</p>
+
+                    <div class="tip-box bg-light p-3 rounded-3 border">
+                        <div class="fs-xxs fw-bold text-uppercase text-primary mb-1">
+                            <i class="bi bi-lightbulb-fill me-1"></i> Best Accuracy Tip:
+                        </div>
+                        <p class="fs-xs text-muted mb-0">{{ g.tips }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- No results found message -->
+    <div id="no-results" class="text-center py-5 d-none">
+        <i class="bi bi-search fs-1 text-secondary mb-2"></i>
+        <h5 class="fw-bold text-navy">No gestures found matching your search.</h5>
+        <p class="text-secondary fs-sm">Try searching for an alphabet letter (e.g. "A"), a number ("1"), or a word ("Hello").</p>
+    </div>
+
+    <!-- Action Callout -->
+    <div class="text-center mt-5">
+        <a href="{{ url_for('translator_view') }}" class="btn btn-primary btn-lg px-5 shadow-sm">
+            <i class="bi bi-camera-video me-2"></i> Practice in Live Translator
+        </a>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const searchInput = document.getElementById("gesture-search-input");
+    const filterButtons = document.querySelectorAll(".tab-filter-btn");
+    const cards = document.querySelectorAll(".gesture-item");
+    const noResults = document.getElementById("no-results");
+
+    let currentCategory = "all";
+    let currentSearch = "";
+
+    function filterCards() {
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            const name = card.getAttribute("data-name");
+            const category = card.getAttribute("data-category");
+
+            const matchesCategory = (currentCategory === "all") || (category === currentCategory);
+            const matchesSearch = !currentSearch || name.includes(currentSearch);
+
+            if (matchesCategory && matchesSearch) {
+                card.classList.remove("d-none");
+                visibleCount++;
+            } else {
+                card.classList.add("d-none");
+            }
+        });
+
+        if (visibleCount === 0) {
+            noResults.classList.remove("d-none");
+        } else {
+            noResults.classList.add("d-none");
+        }
+    }
+
+    searchInput.addEventListener("input", (e) => {
+        currentSearch = e.target.value.trim().toLowerCase();
+        filterCards();
+    });
+
+    filterButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+            filterButtons.forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            currentCategory = btn.getAttribute("data-filter");
+            filterCards();
+        });
+    });
+});
+</script>
+{% endblock %}

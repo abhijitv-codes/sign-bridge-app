@@ -1,0 +1,381 @@
+{
+  "timestamp": "2026-11-13T22:19:09.172478",
+  "model_data_version": 3,
+  "dataset_source": "ASL-HG + Landmark augmentation + left-right mirror augmentation",
+  "split_method": "source_aware_train_test_synthetic_train_only",
+  "total_samples": 53723,
+  "train_samples": 43407,
+  "validation_samples": 4823,
+  "test_samples": 5493,
+  "num_classes": 43,
+  "classes": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "A",
+    "B",
+    "Bye",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "Hello",
+    "Help",
+    "I",
+    "I Love You",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "No",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "Thank You",
+    "U",
+    "V",
+    "W",
+    "Wow",
+    "X",
+    "Y",
+    "Z"
+  ],
+  "categories": {
+    "alphabets": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I",
+      "J",
+      "K",
+      "L",
+      "M",
+      "N",
+      "O",
+      "P",
+      "Q",
+      "R",
+      "S",
+      "T",
+      "U",
+      "V",
+      "W",
+      "X",
+      "Y",
+      "Z"
+    ],
+    "numbers": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "phrases": [
+      "Bye",
+      "Hello",
+      "Help",
+      "I Love You",
+      "No",
+      "Thank You",
+      "Wow"
+    ]
+  },
+  "class_weighting": "inverse_frequency",
+  "per_class_metrics": {
+    "0": {
+      "test_samples": 0,
+      "accuracy": null,
+      "mirrored_accuracy": null,
+      "top_confusions": []
+    },
+    "1": {
+      "test_samples": 183,
+      "accuracy": 1.0,
+      "mirrored_accuracy": 1.0,
+      "top_confusions": []
+    },
+    "2": {
+      "test_samples": 200,
+      "accuracy": 1.0,
+      "mirrored_accuracy": 1.0,
+      "top_confusions": []
+    },
+    "3": {
+      "test_samples": 200,
+      "accuracy": 1.0,
+      "mirrored_accuracy": 1.0,
+      "top_confusions": []
+    },
+    "4": {
+      "test_samples": 200,
+      "accuracy": 1.0,
+      "mirrored_accuracy": 1.0,
+      "top_confusions": []
+    },
+    "5": {
+      "test_samples": 200,
+      "accuracy": 1.0,
+      "mirrored_accuracy": 1.0,
+      "top_confusions": []
+    },
+    "6": {
+      "test_samples": 200,
+      "accuracy": 1.0,
+      "mirrored_accuracy": 1.0,
+      "top_confusions": []
+    },
+    "7": {
+      "test_samples": 200,
+      "accuracy": 1.0,
+      "mirrored_accuracy": 1.0,
+      "top_confusions": []
+    },
+    "8": {
+      "test_samples": 196,
+      "accuracy": 1.0,
+      "mirrored_accuracy": 1.0,
+      "top_confusions": []
+    },
+    "9": {
+      "test_samples": 200,
+      "accuracy": 1.0,
+      "mirrored_accuracy": 1.0,
+      "top_confusions": []
+    },
+    "A": {
+      "test_samples": 54,
+      "accuracy": 1.0,
+      "mirrored_accuracy": 1.0,
+      "top_confusions": []
+    },
+    "B": {
+      "test_samples": 200,
+      "accuracy": 1.0,
+      "mirrored_accuracy": 1.0,
+      "top_confusions": []
+    },
+    "Bye": {
+      "test_samples": 0,
+      "accuracy": null,
+      "mirrored_accuracy": null,
+      "top_confusions": []
+    },
+    "C": {
+      "test_samples": 52,
+      "accuracy": 1.0,
+      "mirrored_accuracy": 1.0,
+      "top_confusions": []
+    },
+    "D": {
+      "test_samples": 199,
+      "accuracy": 1.0,
+      "mirrored_accuracy": 1.0,
+      "top_confusions": []
+    },
+    "E": {
+      "test_samples": 119,
+      "accuracy": 1.0,
+      "mirrored_accuracy": 1.0,
+      "top_confusions": []
+    },
+    "F": {
+      "test_samples": 200,
+      "accuracy": 1.0,
+      "mirrored_accuracy": 1.0,
+      "top_confusions": []
+    },
+    "G": {
+      "test_samples": 176,
+      "accuracy": 1.0,
+      "mirrored_accuracy": 1.0,
+      "top_confusions": []
+    },
+    "H": {
+      "test_samples": 200,
+      "accuracy": 1.0,
+      "mirrored_accuracy": 1.0,
+      "top_confusions": []
+    },
+    "Hello": {
+      "test_samples": 0,
+      "accuracy": null,
+      "mirrored_accuracy": null,
+      "top_confusions": []
+    },
+    "Help": {
+      "test_samples": 0,
+      "accuracy": null,
+      "mirrored_accuracy": null,
+      "top_confusions": []
+    },
+    "I": {
+      "test_samples": 195,
+      "accuracy": 1.0,
+      "mirrored_accuracy": 1.0,
+      "top_confusions": []
+    },
+    "I Love You": {
+      "test_samples": 0,
+      "accuracy": null,
+      "mirrored_accuracy": null,
+      "top_confusions": []
+    },
+    "J": {
+      "test_samples": 0,
+      "accuracy": null,
+      "mirrored_accuracy": null,
+      "top_confusions": []
+    },
+    "K": {
+      "test_samples": 200,
+      "accuracy": 1.0,
+      "mirrored_accuracy": 1.0,
+      "top_confusions": []
+    },
+    "L": {
+      "test_samples": 195,
+      "accuracy": 1.0,
+      "mirrored_accuracy": 1.0,
+      "top_confusions": []
+    },
+    "M": {
+      "test_samples": 152,
+      "accuracy": 1.0,
+      "mirrored_accuracy": 1.0,
+      "top_confusions": []
+    },
+    "N": {
+      "test_samples": 107,
+      "accuracy": 1.0,
+      "mirrored_accuracy": 1.0,
+      "top_confusions": []
+    },
+    "No": {
+      "test_samples": 0,
+      "accuracy": null,
+      "mirrored_accuracy": null,
+      "top_confusions": []
+    },
+    "O": {
+      "test_samples": 44,
+      "accuracy": 1.0,
+      "mirrored_accuracy": 1.0,
+      "top_confusions": []
+    },
+    "P": {
+      "test_samples": 188,
+      "accuracy": 1.0,
+      "mirrored_accuracy": 1.0,
+      "top_confusions": []
+    },
+    "Q": {
+      "test_samples": 110,
+      "accuracy": 1.0,
+      "mirrored_accuracy": 1.0,
+      "top_confusions": []
+    },
+    "R": {
+      "test_samples": 198,
+      "accuracy": 1.0,
+      "mirrored_accuracy": 1.0,
+      "top_confusions": []
+    },
+    "S": {
+      "test_samples": 141,
+      "accuracy": 0.9929,
+      "mirrored_accuracy": 1.0,
+      "top_confusions": [
+        {
+          "class": "X",
+          "count": 1
+        }
+      ]
+    },
+    "T": {
+      "test_samples": 70,
+      "accuracy": 1.0,
+      "mirrored_accuracy": 1.0,
+      "top_confusions": []
+    },
+    "Thank You": {
+      "test_samples": 0,
+      "accuracy": null,
+      "mirrored_accuracy": null,
+      "top_confusions": []
+    },
+    "U": {
+      "test_samples": 200,
+      "accuracy": 1.0,
+      "mirrored_accuracy": 1.0,
+      "top_confusions": []
+    },
+    "V": {
+      "test_samples": 200,
+      "accuracy": 1.0,
+      "mirrored_accuracy": 1.0,
+      "top_confusions": []
+    },
+    "W": {
+      "test_samples": 200,
+      "accuracy": 1.0,
+      "mirrored_accuracy": 1.0,
+      "top_confusions": []
+    },
+    "Wow": {
+      "test_samples": 0,
+      "accuracy": null,
+      "mirrored_accuracy": null,
+      "top_confusions": []
+    },
+    "X": {
+      "test_samples": 139,
+      "accuracy": 1.0,
+      "mirrored_accuracy": 1.0,
+      "top_confusions": []
+    },
+    "Y": {
+      "test_samples": 175,
+      "accuracy": 1.0,
+      "mirrored_accuracy": 1.0,
+      "top_confusions": []
+    },
+    "Z": {
+      "test_samples": 0,
+      "accuracy": null,
+      "mirrored_accuracy": null,
+      "top_confusions": []
+    }
+  },
+  "epochs_trained": 25,
+  "train_accuracy": 0.9984,
+  "train_loss": 0.0065,
+  "test_accuracy": 0.9998,
+  "test_loss": 0.0005,
+  "mirrored_holdout_accuracy": 1.0,
+  "mirrored_holdout_loss": 0.0003,
+  "evaluation_note": "The mirrored holdout reflects source test landmarks to estimate left-hand robustness; it is not a substitute for a real left-hand camera test. Some synthetic-only classes have no source test examples; see per_class_metrics.test_samples."
+}

@@ -1,0 +1,15 @@
+.env*
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.pickle
+*.log
+feedback.json
+dataset/
+temp_asl_dataset/
+build*/
+dist*/
+*.h5
+.vscode/
+.idea/

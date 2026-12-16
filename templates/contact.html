@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="text-center max-w-700 mx-auto mb-5">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-1 rounded-pill fs-xs text-uppercase fw-semibold mb-2">
+            Feedback & Inquiries
+        </span>
+        <h1 class="display-5 fw-extrabold text-navy">Project Contact & Feedback</h1>
+        <p class="lead text-secondary">
+            Share your evaluation, suggestions, or test feedback for the Sign Language & Hand Gesture to Speech Translator project.
+        </p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white">
+                <div id="feedback-alert" class="alert d-none mb-4"></div>
+
+                <form id="feedback-form" novalidate>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="feedback-name" class="form-label fs-sm fw-semibold text-navy">Your Name <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-secondary"><i class="bi bi-person"></i></span>
+                                <input type="text" class="form-control" id="feedback-name" placeholder="John Doe" required>
+                            </div>
+                            <div class="invalid-feedback">Please enter your name.</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="feedback-email" class="form-label fs-sm fw-semibold text-navy">Email Address <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-secondary"><i class="bi bi-envelope"></i></span>
+                                <input type="email" class="form-control" id="feedback-email" placeholder="john@example.com" required>
+                            </div>
+                            <div class="invalid-feedback">Please enter a valid email address.</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="feedback-role" class="form-label fs-sm fw-semibold text-navy">Your Role</label>
+                            <select class="form-select" id="feedback-role">
+                                <option value="Student">Engineering Student</option>
+                                <option value="Project Evaluator">Project Evaluator / Professor</option>
+                                <option value="Deaf / Mute Community">Sign Language User</option>
+                                <option value="Developer">AI / Software Developer</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fs-sm fw-semibold text-navy">Project Rating</label>
+                            <div class="rating-stars d-flex gap-2 align-items-center py-2">
+                                <input type="radio" class="btn-check" name="rating" id="star5" value="5" checked>
+                                <label class="btn btn-outline-warning btn-sm" for="star5">5 ★ Excellent</label>
+
+                                <input type="radio" class="btn-check" name="rating" id="star4" value="4">
+                                <label class="btn btn-outline-warning btn-sm" for="star4">4 ★ Good</label>
+
+                                <input type="radio" class="btn-check" name="rating" id="star3" value="3">
+                                <label class="btn btn-outline-warning btn-sm" for="star3">3 ★ Average</label>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="feedback-comments" class="form-label fs-sm fw-semibold text-navy">Observations & Comments <span class="text-danger">*</span></label>
+                            <textarea class="form-control" id="feedback-comments" rows="4" placeholder="How did the webcam gesture detection perform? Any suggestions for dataset expansion?" required></textarea>
+                            <div class="invalid-feedback">Please provide your feedback comments.</div>
+                        </div>
+
+                        <div class="col-12 text-end pt-2">
+                            <button type="submit" class="btn btn-primary px-4 py-2 d-inline-flex align-items-center gap-2" id="submit-feedback-btn">
+                                <i class="bi bi-send-fill"></i> Submit Feedback
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const form = document.getElementById("feedback-form");
+    const alertBox = document.getElementById("feedback-alert");
+    const submitBtn = document.getElementById("submit-feedback-btn");
+
+    form.addEventListener("submit", async function(e) {
+        e.preventDefault();
+
+        const name = document.getElementById("feedback-name").value.trim();
+        const email = document.getElementById("feedback-email").value.trim();
+        const role = document.getElementById("feedback-role").value;
+        const rating = document.querySelector('input[name="rating"]:checked')?.value || 5;
+        const comments = document.getElementById("feedback-comments").value.trim();
+
+        if (!name || !email || !comments) {
+            alertBox.className = "alert alert-danger mb-4";
+            alertBox.textContent = "Please fill in all required fields.";
+            alertBox.classList.remove("d-none");
+            return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Submitting...';
+
+        try {
+            const resp = await fetch("/api/feedback", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name, email, role, rating, comments })
+            });
+            const data = await resp.json();
+
+            if (data.success) {
+                alertBox.className = "alert alert-success mb-4";
+                alertBox.innerHTML = '<i class="bi bi-check-circle-fill me-2"></i>' + data.message;
+                alertBox.classList.remove("d-none");
+                form.reset();
+            } else {
+                alertBox.className = "alert alert-danger mb-4";
+                alertBox.textContent = data.error || "Failed to submit feedback.";
+                alertBox.classList.remove("d-none");
+            }
+        } catch (err) {
+            alertBox.className = "alert alert-danger mb-4";
+            alertBox.textContent = "Network error while submitting feedback.";
+            alertBox.classList.remove("d-none");
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i class="bi bi-send-fill"></i> Submit Feedback';
+        }
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section py-5 position-relative overflow-hidden">
+    <div class="hero-bg-shapes"></div>
+    <div class="container py-lg-4">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-primary-subtle text-primary border border-primary-subtle mb-3">
+                    <i class="bi bi-cpu-fill"></i>
+                    <span class="fs-xs fw-semibold text-uppercase tracking-wider">Deep Learning & Computer Vision Project</span>
+                </div>
+                <h1 class="display-4 fw-extrabold text-navy lh-tight mb-3">
+                    ASL Alphabets, Numbers & Gesture <span class="text-gradient-blue">Speech Translator</span>
+                </h1>
+                <p class="lead text-secondary mb-4">
+                    An assistive web application for static ASL handshapes. {% if model_ready %}The active model recognizes{% else %}After ASL-HG is imported and trained, the model will recognize{% endif %} <strong>{{ alphabets_count }} static letters</strong> and <strong>{{ numbers_count }} digits</strong> from the real ASL-HG image dataset.
+                </p>
+
+                <div class="d-flex flex-wrap gap-3 mb-4">
+                    <a href="{{ url_for('translator_view') }}" class="btn btn-primary btn-lg px-4 d-inline-flex align-items-center gap-2 shadow-sm">
+                        <i class="bi bi-camera-video-fill"></i> Launch Live Translator
+                    </a>
+                    <a href="{{ url_for('learn_view') }}" class="btn btn-outline-info btn-lg px-4 d-inline-flex align-items-center gap-2">
+                        <i class="bi bi-mortarboard-fill text-cyan"></i> Learn & Self-Train
+                    </a>
+                    <a href="{{ url_for('gestures_reference') }}" class="btn btn-outline-secondary btn-lg px-4 d-inline-flex align-items-center gap-2">
+                        <i class="bi bi-collection"></i> {{ supported_gestures|length }} Sign Dictionary
+                    </a>
+                    <a href="{{ url_for('about_project') }}" class="btn btn-light btn-lg px-3 border d-inline-flex align-items-center gap-2 text-secondary">
+                        <i class="bi bi-book"></i> Docs
+                    </a>
+                </div>
+
+                <!-- Feature Highlights Badges -->
+                <div class="row g-3 pt-2">
+                    <div class="col-sm-4">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="badge-icon bg-blue-100 text-primary">
+                                <i class="bi bi-alphabet-uppercase"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-0 text-navy fs-sm">{{ alphabets_count }} letters, {{ numbers_count }} digits & {{ phrases_count }} phrases</h6>
+                                <p class="text-muted fs-xs mb-0">Human ASL signs & Kaggle datasets</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="badge-icon bg-cyan-100 text-cyan-dark">
+                                <i class="bi bi-bounding-box"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-0 text-navy fs-sm">21 Landmarks</h6>
+                                <p class="text-muted fs-xs mb-0">MediaPipe 3D joint tracking</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="badge-icon bg-emerald-100 text-success">
+                                <i class="bi bi-volume-up"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-0 text-navy fs-sm">Voice Synthesis</h6>
+                                <p class="text-muted fs-xs mb-0">Web Speech API audio</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Graphic Card -->
+            <div class="col-lg-5">
+                <div class="hero-preview-card card shadow-lg border-0 rounded-4 overflow-hidden">
+                    <div class="card-header bg-navy text-white d-flex align-items-center justify-content-between py-3 px-4">
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="window-dot red"></span>
+                            <span class="window-dot yellow"></span>
+                            <span class="window-dot green"></span>
+                            <span class="text-secondary fs-xs font-monospace ms-2">live_prediction_stream</span>
+                        </div>
+                        <span class="badge bg-success-subtle text-success border border-success-subtle fs-xs">{{ supported_gestures|length }} ASL Classes</span>
+                    </div>
+                    <div class="card-body p-4 bg-slate-900 text-white">
+                        <div class="simulation-screen p-3 rounded-3 mb-3 text-center position-relative">
+                            <div class="hand-skeleton-illustration mb-3">
+                                <svg viewBox="0 0 200 200" class="img-fluid" style="max-height: 160px;">
+                                    <line x1="100" y1="170" x2="80" y2="135" stroke="#38bdf8" stroke-width="2.5" />
+                                    <line x1="100" y1="170" x2="100" y2="125" stroke="#38bdf8" stroke-width="2.5" />
+                                    <line x1="100" y1="170" x2="120" y2="135" stroke="#38bdf8" stroke-width="2.5" />
+                                    <line x1="60" y1="115" x2="45" y2="90" stroke="#38bdf8" stroke-width="2.5" />
+                                    <line x1="80" y1="95" x2="75" y2="50" stroke="#38bdf8" stroke-width="2.5" />
+                                    <line x1="100" y1="90" x2="100" y2="40" stroke="#38bdf8" stroke-width="2.5" />
+                                    <line x1="120" y1="95" x2="125" y2="50" stroke="#38bdf8" stroke-width="2.5" />
+                                    <line x1="140" y1="110" x2="150" y2="70" stroke="#38bdf8" stroke-width="2.5" />
+                                    <circle cx="100" cy="170" r="5" fill="#f59e0b" />
+                                    <circle cx="60" cy="115" r="4" fill="#38bdf8" />
+                                    <circle cx="45" cy="90" r="5" fill="#ef4444" />
+                                    <circle cx="80" cy="95" r="4" fill="#38bdf8" />
+                                    <circle cx="75" cy="50" r="5" fill="#ef4444" />
+                                    <circle cx="100" cy="90" r="4" fill="#38bdf8" />
+                                    <circle cx="100" cy="40" r="5" fill="#ef4444" />
+                                    <circle cx="120" cy="95" r="4" fill="#38bdf8" />
+                                    <circle cx="125" cy="50" r="5" fill="#ef4444" />
+                                    <circle cx="140" cy="110" r="4" fill="#38bdf8" />
+                                    <circle cx="150" cy="70" r="5" fill="#ef4444" />
+                                </svg>
+                            </div>
+                            <div class="detection-overlay-badge d-inline-block px-3 py-1 rounded-pill bg-primary bg-opacity-75 text-white fs-xs fw-semibold">
+                                <i class="bi bi-check-circle-fill me-1"></i> Classified: "L" (93% Conf.)
+                            </div>
+                        </div>
+
+                        <!-- Recognition Output Simulation -->
+                        <div class="recognition-box bg-slate-800 p-3 rounded-3 border border-secondary border-opacity-25">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="fs-xs text-secondary text-uppercase fw-semibold">Fingerspelling & Assembled Text</span>
+                                <span class="badge bg-info-subtle text-info fs-xxs">TTS Ready</span>
+                            </div>
+                            <p class="fs-6 fw-semibold text-white mb-2">
+                                "HELLO 2026! THANK YOU"
+                            </p>
+                            <div class="audio-waveform-bar d-flex align-items-center gap-1">
+                                <span class="bar animate"></span>
+                                <span class="bar animate"></span>
+                                <span class="bar animate"></span>
+                                <span class="bar animate"></span>
+                                <span class="bar animate"></span>
+                                <span class="bar animate"></span>
+                                <span class="fs-xs text-cyan ms-2"><i class="bi bi-volume-up-fill"></i> Audio playback ready</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Supported Categories Section -->
+<section class="py-5 bg-white border-top border-bottom">
+    <div class="container py-lg-4">
+        <div class="text-center max-w-700 mx-auto mb-5">
+            <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-1 rounded-pill fs-xs text-uppercase fw-semibold mb-2">Scope</span>
+            <h2 class="fw-extrabold text-navy">ASL-HG Static Sign Recognition</h2>
+            <p class="text-secondary">
+                The current model recognizes static one-hand signs from real ASL-HG photographs.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Mode 1 -->
+            <div class="col-md-4">
+                <div class="card h-100 p-4 border-0 shadow-sm rounded-4 text-center">
+                    <div class="badge-icon bg-blue-100 text-primary mx-auto mb-3" style="width: 50px; height: 50px; font-size: 1.5rem;">
+                        <i class="bi bi-alphabet"></i>
+                    </div>
+                    <h5 class="fw-bold text-navy mb-2">Static ASL Letters</h5>
+                    <p class="text-secondary fs-sm mb-3">
+                        Recognizes the static letter handshapes in the current ASL-HG subset. J and Z require motion and are omitted.
+                    </p>
+                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-1 rounded-pill fs-xs">{{ alphabets_count }} Letter Classes</span>
+                </div>
+            </div>
+
+            <!-- Mode 2 -->
+            <div class="col-md-4">
+                <div class="card h-100 p-4 border-0 shadow-sm rounded-4 text-center">
+                    <div class="badge-icon bg-cyan-100 text-cyan-dark mx-auto mb-3" style="width: 50px; height: 50px; font-size: 1.5rem;">
+                        <i class="bi bi-123"></i>
+                    </div>
+                    <h5 class="fw-bold text-navy mb-2">ASL Digits 1 - 9</h5>
+                    <p class="text-secondary fs-sm mb-3">
+                        Recognizes single-hand digit signs from the ASL-HG dataset. Its two-handed zero sign is not supported here.
+                    </p>
+                    <span class="badge bg-info-subtle text-dark border border-info-subtle px-3 py-1 rounded-pill fs-xs">{{ numbers_count }} Number Classes</span>
+                </div>
+            </div>
+
+            <!-- Mode 3 -->
+            <div class="col-md-4">
+                <div class="card h-100 p-4 border-0 shadow-sm rounded-4 text-center">
+                    <div class="badge-icon bg-emerald-100 text-success mx-auto mb-3" style="width: 50px; height: 50px; font-size: 1.5rem;">
+                        <i class="bi bi-chat-heart"></i>
+                    </div>
+                    <h5 class="fw-bold text-navy mb-2">Signs Requiring Motion</h5>
+                    <p class="text-secondary fs-sm mb-3">
+                        Dynamic signs and full phrases need video-sequence and body/face features, beyond this single-frame hand model.
+                    </p>
+                    <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-1 rounded-pill fs-xs">Not included</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5 bg-navy text-white text-center position-relative overflow-hidden">
+    <div class="container py-4 position-relative z-1">
+        <h2 class="display-6 fw-bold mb-3">Start Fingerspelling and Translating Today</h2>
+        <p class="lead text-secondary max-w-600 mx-auto mb-4">
+            Practice ASL alphabets, numbers, and signs through live camera recognition with instant speech feedback.
+        </p>
+        <a href="{{ url_for('translator_view') }}" class="btn btn-primary btn-lg px-5 shadow">
+            <i class="bi bi-broadcast me-2"></i> Launch Live Translator
+        </a>
+    </div>
+</section>
+{% endblock %}

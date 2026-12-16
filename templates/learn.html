@@ -1,0 +1,449 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container-fluid px-lg-4 py-4">
+    <!-- Header & Mode Tabs -->
+    <div class="row align-items-center mb-4 g-3">
+        <div class="col-md-6">
+            <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-1 rounded-pill fs-xs text-uppercase fw-semibold mb-1">
+                <i class="bi bi-mortarboard-fill me-1 text-cyan"></i> Self-Learning & Training Studio
+            </span>
+            <h2 class="fw-extrabold text-navy mb-0">Learn ASL Signs & Train Yourself</h2>
+            <p class="text-secondary fs-sm mb-0">
+                Practice signs with real-time AI feedback, test your speed with timed quizzes, or record your own hand to retrain the CNN.
+            </p>
+        </div>
+        <div class="col-md-6 text-md-end">
+            <!-- Studio Mode Tabs -->
+            <ul class="nav nav-pills justify-content-md-end gap-2" id="studio-mode-tabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active rounded-pill px-3 py-2 fs-xs fw-bold" id="mode-practice-tab" data-bs-toggle="pill" data-bs-target="#mode-practice" type="button" role="tab">
+                        <i class="bi bi-bullseye me-1"></i> Interactive Practice
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link rounded-pill px-3 py-2 fs-xs fw-bold" id="mode-quiz-tab" data-bs-toggle="pill" data-bs-target="#mode-quiz" type="button" role="tab">
+                        <i class="bi bi-lightning-charge-fill me-1 text-warning"></i> Sign Quiz Challenge
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link rounded-pill px-3 py-2 fs-xs fw-bold" id="mode-record-tab" data-bs-toggle="pill" data-bs-target="#mode-record" type="button" role="tab">
+                        <i class="bi bi-camera-fill me-1 text-info"></i> Self-Training Studio
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- TAB CONTENT PANELS -->
+    <div class="tab-content" id="studio-tab-content">
+
+        <!-- ========================================== -->
+        <!-- TAB 1: INTERACTIVE PRACTICE MODE           -->
+        <!-- ========================================== -->
+        <div class="tab-pane fade show active" id="mode-practice" role="tabpanel">
+            <div class="row g-4">
+                <!-- Left: Target Sign Instruction & Selection -->
+                <div class="col-lg-5 col-xl-4">
+                    <!-- Target Sign Card -->
+                    <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden target-sign-card bg-white">
+                        <div class="card-header bg-navy text-white p-3 d-flex justify-content-between align-items-center">
+                            <span class="fs-xs fw-bold text-uppercase tracking-wider">
+                                <i class="bi bi-flag-fill text-cyan me-1"></i> Target Sign
+                            </span>
+                            <span class="badge bg-primary px-3 py-1 rounded-pill fs-xs" id="target-category-badge">Alphabet</span>
+                        </div>
+                        <div class="card-body p-4 text-center">
+                            <!-- Target Big Display -->
+                            <div class="target-badge-large mx-auto my-3 d-flex align-items-center justify-content-center text-white fw-extrabold shadow"
+                                 id="target-sign-display"
+                                 style="width: 110px; height: 110px; border-radius: 50%; font-size: 2.8rem; background: linear-gradient(135deg, #1e40af, #0284c7);">
+                                A
+                            </div>
+
+                            <h3 class="fw-extrabold text-navy mb-1" id="target-sign-title">Sign "A"</h3>
+                            <button class="btn btn-sm btn-link text-decoration-none text-primary mb-3" id="speak-target-btn">
+                                <i class="bi bi-volume-up-fill me-1"></i> Hear Spoken Word
+                            </button>
+
+                            <!-- Instruction Box -->
+                            <div class="text-start bg-light p-3 rounded-3 border mb-3">
+                                <h6 class="fs-xs fw-bold text-uppercase text-secondary mb-1">
+                                    <i class="bi bi-hand-index text-primary me-1"></i> How to Form Sign:
+                                </h6>
+                                <p class="fs-xs text-secondary mb-2" id="target-position-text">
+                                    Fist with thumb resting upright along the index finger side.
+                                </p>
+                                <div class="fs-xxs fw-bold text-uppercase text-primary mb-1">
+                                    <i class="bi bi-lightbulb-fill text-warning me-1"></i> AI Recognition Tip:
+                                </div>
+                                <p class="fs-xxs text-muted mb-0" id="target-tip-text">
+                                    Hold thumb vertically along the side of the fist facing the camera.
+                                </p>
+                            </div>
+
+                            <!-- Navigation Buttons -->
+                            <div class="d-flex justify-content-between gap-2">
+                                <button class="btn btn-outline-secondary btn-sm px-3" id="prev-sign-btn">
+                                    <i class="bi bi-chevron-left me-1"></i> Prev
+                                </button>
+                                <button class="btn btn-outline-primary btn-sm px-3" id="random-sign-btn">
+                                    <i class="bi bi-shuffle me-1"></i> Random
+                                </button>
+                                <button class="btn btn-primary btn-sm px-3" id="next-sign-btn">
+                                    Next <i class="bi bi-chevron-right ms-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category & Sign Quick Select Card -->
+                    <div class="card border-0 shadow-sm rounded-4 mb-4 bg-white">
+                        <div class="card-body p-3">
+                            <h6 class="fs-xs fw-bold text-navy text-uppercase tracking-wider mb-2">
+                                <i class="bi bi-collection-play me-1 text-primary"></i> Choose Category:
+                            </h6>
+                            <div class="btn-group btn-group-sm w-100 mb-3" role="group">
+                                <button type="button" class="btn btn-primary practice-cat-btn" data-cat="alphabets">Letters ({{ categories.alphabets|length }})</button>
+                                <button type="button" class="btn btn-outline-primary practice-cat-btn" data-cat="numbers">Numbers ({{ categories.numbers|length }})</button>
+                                <button type="button" class="btn btn-outline-primary practice-cat-btn" data-cat="phrases">Phrases ({{ categories.phrases|length }})</button>
+                            </div>
+                            <!-- Scrollable Quick Pills -->
+                            <div class="d-flex flex-wrap gap-1" id="practice-sign-pills" style="max-height: 180px; overflow-y: auto;">
+                                {% for item in supported_gestures %}
+                                <button class="btn btn-outline-secondary btn-sm py-1 px-2 fs-xs practice-sign-picker" data-gesture="{{ item }}" data-cat="{% if item in categories.alphabets %}alphabets{% elif item in categories.numbers %}numbers{% else %}phrases{% endif %}">
+                                    {{ item }}
+                                </button>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Live Camera & AI Validation Studio -->
+                <div class="col-lg-7 col-xl-8">
+                    <!-- Live Camera Card -->
+                    <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden bg-white">
+                        <div class="card-header bg-navy text-white p-3 d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="camera-status-dot pulse-dot" id="practice-cam-dot"></span>
+                                <span class="fs-xs fw-bold text-uppercase" id="practice-cam-status">Camera Inactive</span>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-sm btn-outline-light py-1 px-2 fs-xs" id="practice-flip-btn" title="Flip Camera">
+                                    <i class="bi bi-arrow-repeat"></i> Flip
+                                </button>
+                                <button class="btn btn-primary btn-sm py-1 px-3 fs-xs" id="practice-start-cam-btn">
+                                    <i class="bi bi-camera-video me-1"></i> Start Camera
+                                </button>
+                                <button class="btn btn-danger btn-sm py-1 px-3 fs-xs d-none" id="practice-stop-cam-btn">
+                                    <i class="bi bi-stop-circle me-1"></i> Stop Camera
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Camera Viewport with Overlay Canvas -->
+                        <div class="camera-viewport position-relative bg-dark text-center" style="min-height: 420px; max-height: 500px; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+                            <video id="practice-video" class="w-100 h-100 object-fit-cover" playsinline autoplay muted></video>
+                            <canvas id="practice-canvas" class="w-100 h-100 position-absolute top-0 start-0 pointer-events-none"></canvas>
+
+                            <!-- Placeholder when camera stopped -->
+                            <div id="practice-placeholder" class="text-secondary py-5 text-center position-absolute w-100 h-100 d-flex flex-column align-items-center justify-content-center bg-dark">
+                                <i class="bi bi-camera-video-off fs-1 mb-2 d-block text-secondary"></i>
+                                <h6 class="fw-bold text-white mb-1">Camera is Stopped</h6>
+                                <p class="fs-xs text-secondary mb-3">Click 'Start Camera' above to begin real-time practice.</p>
+                                <button class="btn btn-primary btn-sm px-4" id="practice-placeholder-start-btn">
+                                    <i class="bi bi-camera-video me-1"></i> Turn On Camera
+                                </button>
+                            </div>
+
+                            <!-- Live Feedback HUD Overlay -->
+                            <div class="position-absolute top-0 start-0 m-3 p-2 bg-dark bg-opacity-75 rounded-3 text-start border border-secondary border-opacity-50 text-white" id="practice-hud" style="font-size: 0.75rem; z-index: 10;">
+                                <div>Detected: <strong id="practice-live-detected" class="text-cyan">---</strong></div>
+                                <div>Confidence: <strong id="practice-live-conf">0%</strong></div>
+                            </div>
+                        </div>
+
+                        <!-- Live Matching Validation Meter Bar -->
+                        <div class="card-footer bg-light p-3 p-md-4 border-top">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="fs-xs fw-bold text-navy text-uppercase tracking-wider">
+                                    <i class="bi bi-speedometer2 text-primary me-1"></i> Target Match Status
+                                </span>
+                                <span class="fs-xs fw-bold" id="match-status-badge">Waiting For Sign...</span>
+                            </div>
+
+                            <!-- Hold Progress Bar -->
+                            <div class="progress mb-2" style="height: 14px;">
+                                <div class="progress-bar bg-primary progress-bar-striped progress-bar-animated"
+                                     id="practice-hold-bar" role="progressbar" style="width: 0%"></div>
+                            </div>
+
+                            <div class="d-flex justify-content-between fs-xxs text-secondary">
+                                <span>Hold the correct handshape steady for <strong>1.2 seconds</strong> to pass.</span>
+                                <span id="hold-countdown-text">0.0s / 1.2s</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Practice Score & Streak Dashboard -->
+                    <div class="row g-3">
+                        <div class="col-sm-4">
+                            <div class="card border-0 shadow-sm rounded-4 p-3 bg-white text-center">
+                                <div class="fs-xs text-secondary fw-semibold">Current Streak</div>
+                                <h3 class="fw-extrabold text-navy my-1" id="streak-counter">0 🔥</h3>
+                                <div class="fs-xxs text-muted">Consecutive verified signs</div>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="card border-0 shadow-sm rounded-4 p-3 bg-white text-center">
+                                <div class="fs-xs text-secondary fw-semibold">Signs Mastered</div>
+                                <h3 class="fw-extrabold text-success my-1" id="mastered-counter">0</h3>
+                                <div class="fs-xxs text-muted">Out of {{ supported_gestures|length }} total signs</div>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="card border-0 shadow-sm rounded-4 p-3 bg-white text-center">
+                                <div class="fs-xs text-secondary fw-semibold">Total Score</div>
+                                <h3 class="fw-extrabold text-primary my-1" id="score-counter">0 XP</h3>
+                                <div class="fs-xxs text-muted">+100 XP per validated sign</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TAB 2: SIGN QUIZ CHALLENGE MODE            -->
+        <!-- ========================================== -->
+        <div class="tab-pane fade" id="mode-quiz" role="tabpanel">
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 text-center bg-white" id="quiz-intro-card">
+                        <div class="badge-icon bg-warning bg-opacity-25 text-warning mx-auto mb-3" style="width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem;">
+                            <i class="bi bi-trophy-fill"></i>
+                        </div>
+                        <h3 class="fw-extrabold text-navy mb-2">10-Sign Speed Quiz Challenge</h3>
+                        <p class="text-secondary fs-sm max-w-500 mx-auto mb-4">
+                            Test your ASL memory and signing precision! The system will challenge you to perform 10 randomly selected signs in front of the camera without seeing instructions first.
+                        </p>
+                        <div class="d-flex justify-content-center gap-3">
+                            <button class="btn btn-warning btn-lg px-5 text-dark fw-bold shadow-sm" id="start-quiz-btn">
+                                <i class="bi bi-play-circle-fill me-2"></i> Start 10-Sign Quiz
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Active Quiz Interface (Hidden Initially) -->
+                    <div class="card border-0 shadow-sm rounded-4 p-4 d-none bg-white" id="quiz-active-card">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="fs-xs fw-bold text-uppercase text-secondary">
+                                Question <span id="quiz-current-num" class="text-navy fw-bold">1</span> of 10
+                            </span>
+                            <span class="badge bg-warning text-dark px-3 py-1 rounded-pill fs-xs" id="quiz-timer-badge">
+                                <i class="bi bi-clock me-1"></i> Time: <span id="quiz-time-sec">15</span>s
+                            </span>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="progress mb-4" style="height: 8px;">
+                            <div class="progress-bar bg-warning" id="quiz-progress-bar" style="width: 10%"></div>
+                        </div>
+
+                        <!-- Prompt Question -->
+                        <div class="text-center py-4 bg-light rounded-4 border mb-3">
+                            <span class="fs-xs fw-bold text-uppercase text-secondary d-block mb-1">Show this sign in camera:</span>
+                            <h1 class="display-3 fw-extrabold text-navy mb-2" id="quiz-target-sign">?</h1>
+                            <span class="badge bg-primary-subtle text-primary border border-primary-subtle fs-xs" id="quiz-target-category">Category</span>
+                        </div>
+
+                        <!-- Live Quiz Detection Display -->
+                        <div class="text-center mb-3">
+                            <div class="fs-xs text-secondary mb-2">
+                                Live Detected: <strong id="quiz-live-detected" class="text-navy fs-6">---</strong>
+                            </div>
+                            <div class="badge bg-light text-secondary border px-3 py-1 fs-xs" id="quiz-match-status">
+                                Form the sign in camera view
+                            </div>
+                        </div>
+
+                        <div class="text-center">
+                            <button class="btn btn-outline-secondary btn-sm px-4" id="skip-quiz-question-btn">
+                                <i class="bi bi-skip-forward me-1"></i> Skip Sign
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Results Modal/Summary -->
+                    <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 text-center d-none bg-white" id="quiz-result-card">
+                        <div class="badge-icon bg-success bg-opacity-25 text-success mx-auto mb-3" style="width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.2rem;">
+                            <i class="bi bi-award-fill"></i>
+                        </div>
+                        <h3 class="fw-extrabold text-navy mb-1" id="quiz-result-title">Quiz Completed!</h3>
+                        <p class="text-secondary fs-sm mb-4" id="quiz-result-subtitle">Great effort on your ASL challenge.</p>
+
+                        <div class="row g-3 max-w-400 mx-auto mb-4">
+                            <div class="col-6">
+                                <div class="p-3 bg-light rounded-3 border">
+                                    <div class="fs-xxs text-secondary text-uppercase fw-bold">Score</div>
+                                    <h3 class="fw-extrabold text-navy my-1" id="quiz-final-score">0 / 10</h3>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="p-3 bg-light rounded-3 border">
+                                    <div class="fs-xxs text-secondary text-uppercase fw-bold">Rating</div>
+                                    <h3 class="fw-extrabold text-primary my-1" id="quiz-final-grade">Master</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary px-5" id="retake-quiz-btn">
+                            <i class="bi bi-arrow-repeat me-1"></i> Try Another Quiz
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TAB 3: SELF-TRAINING & DATA RECORDER       -->
+        <!-- ========================================== -->
+        <div class="tab-pane fade" id="mode-record" role="tabpanel">
+            <div class="row g-4">
+                <!-- Left: Recording Controls -->
+                <div class="col-lg-5">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <div class="badge-icon bg-info bg-opacity-25 text-info" style="width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <i class="bi bi-camera-reels-fill fs-5"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold text-navy mb-0">Record Hand Gestures</h5>
+                                <span class="fs-xs text-secondary">Teach the AI model using your own hand</span>
+                            </div>
+                        </div>
+
+                        <form id="record-gesture-form" class="mb-3">
+                            <div class="mb-3">
+                                <label for="record-gesture-select" class="form-label fs-xs fw-bold text-secondary">Select Target Sign to Record:</label>
+                                <select id="record-gesture-select" class="form-select">
+                                    <optgroup label="Conversational Phrases">
+                                        {% for p in categories.phrases %}
+                                        <option value="{{ p }}">{{ p }}</option>
+                                        {% endfor %}
+                                    </optgroup>
+                                    <optgroup label="Alphabets (A-Z)">
+                                        {% for a in categories.alphabets %}
+                                        <option value="{{ a }}">Alphabet "{{ a }}"</option>
+                                        {% endfor %}
+                                    </optgroup>
+                                    <optgroup label="Numbers (0-9)">
+                                        {% for n in categories.numbers %}
+                                        <option value="{{ n }}">Number "{{ n }}"</option>
+                                        {% endfor %}
+                                    </optgroup>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="record-samples-count" class="form-label fs-xs fw-bold text-secondary">Frames in This Batch:</label>
+                                <select id="record-samples-count" class="form-select">
+                                    <option value="20">20 frames</option>
+                                    <option value="35" selected>35 frames</option>
+                                    <option value="50">50 frames</option>
+                                </select>
+                                <div class="fs-xxs text-muted mt-1">For a letter the model misses, record 3 separate 50-frame batches. Between batches, vary hand angle, distance, and lighting while keeping the full hand visible, then retrain. Frames from one short burst look very similar.</div>
+                            </div>
+
+                            <button type="button" class="btn btn-primary w-100 py-2 fw-semibold d-flex align-items-center justify-content-center gap-2" id="start-record-btn">
+                                <i class="bi bi-record-circle-fill text-danger"></i> Start Recording (3s Countdown)
+                            </button>
+                        </form>
+
+                        <!-- Retrain AI Model Callout -->
+                        <div class="p-3 bg-light rounded-3 border">
+                            <h6 class="fs-xs fw-bold text-navy mb-1">
+                                <i class="bi bi-cpu-fill text-primary me-1"></i> Retrain AI with Recorded Hands:
+                            </h6>
+                            <p class="fs-xxs text-secondary mb-3">
+                                Once you have recorded samples for your signs, click Retrain to compile the new hand samples into the CNN model live.
+                            </p>
+                            <button class="btn btn-success btn-sm w-100 py-2 fw-bold d-flex align-items-center justify-content-center gap-2" id="retrain-model-btn">
+                                <i class="bi bi-arrow-repeat"></i> Retrain AI Model Now
+                            </button>
+                            <div class="fs-xxs text-muted mt-2 text-center" id="retrain-status-text">
+                                Model updates in the background without restarting the server.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Recording Live Viewport & Recorded Tally -->
+                <div class="col-lg-7">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4 bg-white">
+                        <div class="card-header bg-navy text-white p-3 d-flex justify-content-between align-items-center">
+                            <span class="fs-xs fw-bold text-uppercase">
+                                <i class="bi bi-camera-video me-1 text-cyan"></i> Recording Viewport
+                            </span>
+                            <span class="badge bg-secondary-subtle text-light fs-xxs" id="record-status-badge">Standby</span>
+                        </div>
+
+                        <!-- Recording Viewport -->
+                        <div class="position-relative bg-dark text-center" style="min-height: 380px; max-height: 450px; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+                            <video id="record-video" class="w-100 h-100 object-fit-cover" playsinline autoplay muted></video>
+                            <canvas id="record-canvas" class="w-100 h-100 position-absolute top-0 start-0 pointer-events-none"></canvas>
+
+                            <!-- Placeholder -->
+                            <div id="record-placeholder" class="text-secondary py-5 text-center position-absolute w-100 h-100 d-flex flex-column align-items-center justify-content-center bg-dark">
+                                <i class="bi bi-webcam fs-1 mb-2 d-block text-secondary"></i>
+                                <h6 class="fw-bold text-white mb-1">Camera Standby</h6>
+                                <p class="fs-xs text-secondary mb-3">Camera will automatically activate during recording.</p>
+                                <button class="btn btn-outline-light btn-sm px-3" id="record-preview-cam-btn">
+                                    <i class="bi bi-eye me-1"></i> Preview Camera
+                                </button>
+                            </div>
+
+                            <!-- Big 3-2-1 Countdown Overlay -->
+                            <div id="record-countdown-overlay" class="position-absolute top-0 start-0 w-100 h-100 d-none flex-column align-items-center justify-content-center bg-dark bg-opacity-75 text-white" style="z-index: 20;">
+                                <div class="display-1 fw-extrabold text-cyan animate-pulse" id="record-countdown-number">3</div>
+                                <div class="fs-sm fw-semibold mt-2">Get hand in position...</div>
+                            </div>
+                        </div>
+
+                        <!-- Recorded Classes Tally -->
+                        <div class="card-footer bg-light p-3">
+                            <h6 class="fs-xs fw-bold text-navy text-uppercase tracking-wider mb-2">
+                                <i class="bi bi-database-check me-1 text-success"></i> Recorded Custom Hand Samples:
+                            </h6>
+                            <div class="d-flex flex-wrap gap-2" id="recorded-samples-tally">
+                                {% if webcam_counts %}
+                                    {% for lbl, cnt in webcam_counts.items() %}
+                                    <span class="badge bg-white text-navy border py-2 px-3 fs-xs">
+                                        <strong>{{ lbl }}</strong>: <span class="text-primary">{{ cnt }} samples</span>
+                                    </span>
+                                    {% endfor %}
+                                {% else %}
+                                    <span class="text-muted fs-xs fst-italic">No webcam samples recorded yet. Choose a sign and click Start Recording.</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Embedded JSON gesture metadata for client JS -->
+<script id="catalog-data" type="application/json">
+{{ catalog_map|tojson }}
+</script>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/camera.js') }}"></script>
+<script src="{{ url_for('static', filename='js/speech.js') }}"></script>
+<script src="{{ url_for('static', filename='js/learn.js') }}"></script>
+{% endblock %}
