@@ -7,7 +7,59 @@ A webcam-based Python application for fingerspelling and selected phrases. The b
 [Read the case study](docs/SignBridge-Case-Study.pdf) · [Watch the illustrated overview](docs/SignBridge-Overview.mp4)
 
 ## Run on Windows
+## 📸 Application Showcase
 
+Explore the key features and user interface of SignBridge AI.
+
+### 🏠 Homepage
+
+The central dashboard provides access to live gesture
+translation, interactive learning, gesture references
+and technical documentation.
+
+![Homepage](docs/Home%20page.png)
+
+---
+
+### 🎥 Real-Time Gesture Translator
+
+A webcam-powered interface featuring gesture recognition,
+adjustable confidence thresholds, prediction smoothing,
+sentence construction and text-to-speech functionality.
+
+![Live Translator](docs/live%20translator.png)
+
+---
+
+### 🎓 Interactive Learning & Practice
+
+An interactive learning environment featuring real-time
+hand landmark tracking, gesture validation, corrective
+feedback, quizzes and gamified progress tracking.
+
+![Gesture Practice](docs/gesture%20practice.png)
+
+---
+
+### 📚 Gesture Reference Library
+
+A searchable collection of 43 gesture reference entries,
+including alphabets, numbers and selected phrases,
+with photographic examples and hand positioning tips.
+
+![Gesture Reference](docs/gesture%20reference.png)
+
+---
+
+### ⚙️ About & System Architecture
+
+An overview of the project's objectives, computer vision
+approach, deep learning architecture and comparison with
+traditional hardware-based recognition systems.
+
+![About and Architecture](docs/About%20and%20Architecture.png)
+
+---
 From the repository root in PowerShell, with Python installed:
 
 ~~~powershell
